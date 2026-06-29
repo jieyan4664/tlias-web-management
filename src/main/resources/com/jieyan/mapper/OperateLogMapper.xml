@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jieyan.mapper.OperateLogMapper">
+    <select id="list" resultType="com.jieyan.pojo.OperateLog">
+        select *, e.name as operate_emp_name from operate_log left join emp e on operate_log.operate_emp_id = e.id
+        order by operate_time
+    </select>
+</mapper>

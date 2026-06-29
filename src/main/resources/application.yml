@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: tlias-web-management
+  datasource:
+    name: tlias-web-management
+    url: jdbc:mysql://localhost:3306/tlias?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true
+    username: root
+    password: root
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mapper/*.xml
+
+#配置阿里云oss
+aliyun:
+    oss:
+        endpoint: https://oss-cn-beijing.aliyuncs.com
+        bucketName: jieyan-java-ai
+        region: cn-beijing
+
+
+#配置事务管理日记级别为：debug
+logging:
+    level:
+        org.springframework.jdbc.support.JdbcTransactionManager: debug
+
